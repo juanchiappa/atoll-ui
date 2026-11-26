@@ -27,10 +27,7 @@ cuentas ni nube, y plugins como procesos separados que se pueden leer y auditar.
 8. Publicación en winget.
 9. v1.0.
 
-*Discusión:* este orden difiere del `ROADMAP.md` actual en tres puntos: (a) el ítem 16 (idiomas es/en) no
-aparece (se asume que sigue en v0.3, junto al 15, o se reubica); (b) Guard y el monitoreo de IAs pasan por
-delante de `atoll-settings` y de la música, que en el roadmap van antes; y (c) winget queda justo antes de v1.0
-en lugar de dentro de "Distribución". Mientras el director no lo confirme, el `ROADMAP.md` no se modifica.
+**RESUELTA.** El director decidió: (1) idiomas (ítem 16) se queda en v0.3; (2) Guard va antes que `atoll-settings`; (3) winget va después de publicar la v0.3 y no antes de v1.0. El orden vigente y por etapas está en `docs/ROADMAP.md` ("Rumbo hacia v1.0"); la lista de arriba es el orden propuesto original y queda como registro.
 
 ---
 

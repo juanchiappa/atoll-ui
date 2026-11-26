@@ -64,7 +64,7 @@ Cualquier otra está prohibida hasta que se apruebe.
 No modifiques `LICENSE` ni `TRADEMARK.md`. No toques `.github/workflows/` salvo que la tarea lo pida. Nunca commitees `target/`, binarios ni videos.
 
 ## Backlog (fuente: `docs/ROADMAP.md`)
-Orden de prioridad, sin fechas. v0.3 Cimientos: 15 IPC y host de plugins, 16 Idiomas es/en. v0.4 Control del usuario: 17 `atoll-settings`, ícono en la bandeja, iniciar con Windows (opt-in). Comportamiento esperable: elegir monitor, ocultarse con pantalla completa, ocultarse hasta el borde (ex 12b). Plugins: 18 música (Windows primero), temporizador de foco, bandeja de archivos, historial del portapapeles. Distribución: winget, firma de código, MSIX y Store. Opcional para v1.0: 21 dock (plugin, Windows). v2.0: 19 backend de Linux y 20 backend de macOS.
+Orden de prioridad, sin fechas. v0.3: spike de Guard (fuera del repo), 15 IPC y host de plugins, 16 Idiomas es/en, plugin Atoll Guard; después de publicar, intentar winget. v0.4: 17 `atoll-settings`, ícono en la bandeja, iniciar con Windows (opt-in). v0.5: monitoreo de agentes de IA (`atoll-notify`), elegir monitor, ocultarse con pantalla completa. v0.6: 18 música (Windows primero) y temporizador de foco. v0.7: grandMA2 y 3 y bandeja de archivos. v1.0: firma de código si se consigue, MSIX y Store, pulido; 21 dock opcional. Más adelante o fuera del proyecto: celular (después de v1.0), ocultarse hasta el borde (ex 12b), protección OLED, 19 backend de Linux y 20 de macOS (v2.0); navegador propio descartado.
 v1.0 = versión completa para Windows; Linux y macOS son v2.0 y no se prometen en textos públicos hasta que existan. Ya publicadas: v0.1.0 (isla, reloj, DPI, configuración y temas, comportamiento 12a) y v0.2.0 (`atoll-ui` e isla expandida).
 
 ## Cómo hablarme

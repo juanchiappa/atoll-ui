@@ -35,14 +35,14 @@ Dueño del proyecto: Juan (`juanchiappa`), Buenos Aires. Idioma de trabajo: espa
 | 12a | Comportamiento configurable (`hover_delay_ms`, `animation_ms`, estilo `island` o `notch`) | Hecho (v0.1.0) |
 | 13 | Release v0.1: workflow de release, ejecutable de Windows y README | Hecho (v0.1.0) |
 | 14a-14d | `atoll-ui` (árbol, layout, eventos, pintado, íconos y tema) e integración en la isla expandida | Hecho (v0.2.0) |
-| 12b | Ocultarse hasta el borde (ex autoocultar) | Pendiente |
-| 15 | Protocolo IPC y host de plugins (con árbol de widgets) | Pendiente (v0.3) |
-| 16 | Idiomas es/en | Pendiente (v0.3) |
-| 17 | `atoll-settings`, menú de configuración | Pendiente (v0.4) |
-| 18 | Plugin de música (Windows primero) | Pendiente |
-| 19 | Backend de Linux (Wayland primero) | Pendiente (v2.0) |
-| 20 | Backend de macOS | Pendiente (v2.0) |
-| 21 | Dock propio (plugin, solo Windows) | Pendiente (opcional para v1.0) |
+| 12b | Ocultarse hasta el borde (ex autoocultar) | Pendiente (más adelante) |
+| 15 | Protocolo IPC y host de plugins (con árbol de widgets), v0.3 | Pendiente |
+| 16 | Idiomas es/en, v0.3 | Pendiente |
+| 17 | `atoll-settings`, menú de configuración (ejecutable aparte), v0.4 | Pendiente |
+| 18 | Plugin de música (Windows primero), v0.6 | Pendiente |
+| 19 | Backend de Linux (Wayland primero), v2.0 | Pendiente |
+| 20 | Backend de macOS, v2.0 | Pendiente |
+| 21 | Dock propio (plugin, solo Windows), opcional para v1.0 | Pendiente |
 
 ### Crates
 - `atoll-core`: binario `atoll`. Módulo `island` (`IslandPainter`, `format_time`, `format_date`, carga y recarga de `config.ini`) y módulo `island_ui` (árbol de `atoll-ui` de la isla expandida, `ExpandedIslandUi`, traducción de eventos de puntero y acciones). Arma la configuración lógica, dibuja la isla y la entrega al backend.
@@ -97,19 +97,19 @@ Reposo 400x40 lógicos, hover 480x64 lógicos, margen superior 8 px lógicos, an
 
 ## 7. Backlog y alcance
 
-Fuente de verdad: `docs/ROADMAP.md`. Orden de prioridad, sin fechas:
+Fuente de verdad: `docs/ROADMAP.md` (sección "Rumbo hacia v1.0"). Orden de prioridad, sin fechas:
 
 | Etapa | Contenido |
 |---|---|
-| v0.3 Cimientos | 15 Protocolo IPC y host de plugins (con árbol de widgets); 16 Idiomas es/en |
-| v0.4 Control del usuario | 17 `atoll-settings`; ícono en la bandeja del sistema (reabrir, ajustes, salir); iniciar con Windows (solo si el usuario lo activa, clave `Run` del usuario actual) |
-| Comportamiento esperable | Elegir monitor; ocultarse con juegos o aplicaciones en pantalla completa; ocultarse hasta el borde (ex 12b) |
-| Plugins | 18 Música (Windows primero); temporizador de foco; bandeja de archivos; historial del portapapeles |
-| Distribución | Publicación en winget; firma de código si se consigue; MSIX y Microsoft Store después |
-| Opcional para v1.0 | 21 Dock propio (plugin, solo Windows) |
-| v2.0 | 19 Backend de Linux (Wayland); 20 Backend de macOS |
+| v0.3 | Spike de viabilidad de Guard (fuera del repo, condiciona el ítem 15); 15 Protocolo IPC y host de plugins (árbol de widgets, tubería restringida al mismo usuario, test de versión del protocolo, plugins que escuchan eventos del sistema); 16 Idiomas es/en; plugin Atoll Guard (activado con una sección `[plugins]` en `config.ini` hasta que exista `atoll-settings`). Después de publicar: intentar publicar en winget |
+| v0.4 | 17 `atoll-settings`; ícono en la bandeja (reabrir, ajustes, salir); iniciar con Windows (solo si el usuario lo activa, clave `Run` del usuario actual) |
+| v0.5 | Monitoreo de agentes de IA (plugin, comando local `atoll-notify`); elegir monitor; ocultarse con aplicaciones en pantalla completa |
+| v0.6 | 18 Música (Windows primero); temporizador de foco |
+| v0.7 | Integración con grandMA2 y 3 (nicho, verificar el protocolo con la documentación de MA Lighting); bandeja de archivos |
+| v1.0 | Firma de código si se consigue; MSIX y Microsoft Store (verificar antes `%APPDATA%\Atoll\config.ini` en MSIX); pulido y documentación; 21 Dock propio opcional |
+| Más adelante o fuera | Conexión desde el celular (después de v1.0); ocultarse hasta el borde (ex 12b); protección OLED; 19 Backend de Linux y 20 Backend de macOS (v2.0); navegador propio (descartado de Atoll) |
 
-**v1.0 = versión completa para Windows; Linux y macOS son v2.0.** Linux y macOS no se prometen en textos públicos hasta que existan. Publicadas hasta hoy: v0.1.0 (ítems 8 a 13) y v0.2.0 (ítem 14). La deuda y los pendientes registrados (memoria del Administrador de Tareas, memoria al expandir, versionado y seguridad del IPC, Microsoft Store, protección OLED) están en la sección "Deuda y seguimiento" de `docs/ROADMAP.md`.
+**v1.0 = versión completa para Windows; Linux y macOS son v2.0.** Linux y macOS no se prometen en textos públicos hasta que existan. Publicadas hasta hoy: v0.1.0 (ítems 8 a 13) y v0.2.0 (ítem 14). La deuda y los pendientes registrados (memoria del Administrador de Tareas, memoria al expandir, versionado y seguridad del IPC, Microsoft Store, protección OLED) están en la sección "Deuda y seguimiento" de `docs/ROADMAP.md`; las ideas sin priorizar, en `docs/IDEAS.md`.
 
 ## 8. Veredictos sobre ideas del dueño
 
@@ -118,10 +118,16 @@ Fuente de verdad: `docs/ROADMAP.md`. Orden de prioridad, sin fechas:
 | Personalización visual y de comportamiento de la barra | Core |
 | Idiomas | Core acotado (es/en) |
 | Música | Plugin (Windows primero; la API de medios del sistema es WinRT y probablemente requiera una dependencia pesada, que queda aislada en el plugin) |
-| Contenedores de trabajo / modos de foco | Later (primera versión: timer de foco como plugin; bloquear apps o sitios es invasivo) |
+| Contenedores de trabajo / modos de foco | Plugin: temporizador de foco (v0.6); bloquear apps o sitios queda fuera por invasivo |
 | Barra de tareas propia | Later, proceso aparte, solo Windows |
 | Menú de configuración | Ejecutable separado |
-| Plugins de Git, IA, N8N, Office y avatar animado | Plugins, sin priorizar todavía |
+| Plugins de Git, N8N, Office y avatar animado | Plugins, sin priorizar todavía |
+| Atoll Guard (micrófono, cámara y ubicación) | Plugin, v0.3 (spike de viabilidad primero; ficha en `docs/IDEAS.md`) |
+| Monitoreo de agentes de IA (`atoll-notify`) | Plugin, v0.5 |
+| grandMA2 y grandMA3 | Plugin de nicho, v0.7 (verificar el protocolo con MA Lighting) |
+| Bandeja de archivos (arrastrar archivos a la isla) | Plugin, v0.7 |
+| Conexión desde el celular | Later, después de v1.0 |
+| Navegador propio | Descartado de Atoll (proyecto aparte) |
 
 Un chat separado de "ideas" mantiene `docs/IDEAS.md`; uno de "marketing e imagen" mantiene `docs/BRAND.md`. Son fuentes que conviene leer antes de proponer funciones o textos públicos.
 
