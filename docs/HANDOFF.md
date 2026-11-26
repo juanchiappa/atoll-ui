@@ -107,7 +107,7 @@ Fuente de verdad: `docs/ROADMAP.md` (sección "Rumbo hacia v1.0"). Orden de prio
 | v0.6 | 18 Música (Windows primero); temporizador de foco |
 | v0.7 | Integración con grandMA2 y 3 (nicho, verificar el protocolo con la documentación de MA Lighting); bandeja de archivos |
 | v1.0 | Firma de código si se consigue; MSIX y Microsoft Store (verificar antes `%APPDATA%\Atoll\config.ini` en MSIX); pulido y documentación; 21 Dock propio opcional |
-| Más adelante o fuera | Conexión desde el celular (después de v1.0); ocultarse hasta el borde (ex 12b); protección OLED; 19 Backend de Linux y 20 Backend de macOS (v2.0); navegador propio (descartado de Atoll) |
+| Más adelante o fuera | Conexión desde el celular (después de v1.0); historial del portapapeles (requiere decisiones de privacidad antes de implementar); ocultarse hasta el borde (ex 12b); protección OLED; 19 Backend de Linux y 20 Backend de macOS (v2.0); navegador propio (descartado de Atoll) |
 
 **v1.0 = versión completa para Windows; Linux y macOS son v2.0.** Linux y macOS no se prometen en textos públicos hasta que existan. Publicadas hasta hoy: v0.1.0 (ítems 8 a 13) y v0.2.0 (ítem 14). La deuda y los pendientes registrados (memoria del Administrador de Tareas, memoria al expandir, versionado y seguridad del IPC, Microsoft Store, protección OLED) están en la sección "Deuda y seguimiento" de `docs/ROADMAP.md`; las ideas sin priorizar, en `docs/IDEAS.md`.
 
@@ -127,6 +127,7 @@ Fuente de verdad: `docs/ROADMAP.md` (sección "Rumbo hacia v1.0"). Orden de prio
 | grandMA2 y grandMA3 | Plugin de nicho, v0.7 (verificar el protocolo con MA Lighting) |
 | Bandeja de archivos (arrastrar archivos a la isla) | Plugin, v0.7 |
 | Conexión desde el celular | Later, después de v1.0 |
+| Historial del portapapeles | Later (requiere decisiones de privacidad antes de implementar; ficha en `docs/IDEAS.md`) |
 | Navegador propio | Descartado de Atoll (proyecto aparte) |
 
 Un chat separado de "ideas" mantiene `docs/IDEAS.md`; uno de "marketing e imagen" mantiene `docs/BRAND.md`. Son fuentes que conviene leer antes de proponer funciones o textos públicos.

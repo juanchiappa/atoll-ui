@@ -128,3 +128,28 @@ cuentas ni nube, y plugins como procesos separados que se pueden leer y auditar.
     widgets que dibuja el Core.
 - **Dependencias:** ítem 15 y plugin de bandeja de archivos.
 - **Próximo paso:** retomarlo cuando se diseñe la bandeja de archivos.
+
+## Historial del portapapeles
+
+- **Veredicto:** LATER.
+- **Qué es:** acceder desde la isla a los últimos elementos copiados al portapapeles para volver a pegarlos o
+  descartarlos, implementado como plugin opcional.
+- **Por qué no ahora:** los portapapeles suelen contener contraseñas, tokens, claves privadas y datos
+  personales. Sin decisiones claras de privacidad cerradas de antemano, guardar el portapapeles es un riesgo
+  para el usuario.
+- **Riesgos de privacidad y preguntas abiertas:**
+  - **Qué se guarda:** ¿solo texto plano acotado en tamaño o también imágenes y rutas de archivos? ¿Límite de
+    cantidad de entradas y de bytes totales?
+  - **Durante cuánto tiempo y dónde:** ¿vive únicamente en memoria (se borra al cerrar el plugin o apagar la PC)
+    o se escribe en disco? Si nunca toca el disco se reduce mucho el riesgo; si se persiste, exigiría definir
+    retención máxima y protección en reposo.
+  - **Qué aplicaciones y formatos se excluyen:** cómo respetar las marcas estándar del sistema para contenido
+    sensible o efímero (por ejemplo, las que ponen los gestores de contraseñas para indicar que un ítem debe
+    ignorarse del historial) y cómo permitir una lista de aplicaciones excluidas configurable por el usuario.
+  - **Control del usuario:** botón claro para vaciar todo el historial o borrar una entrada puntual, y no
+    mostrar texto sensible en crudo sin intención del usuario.
+  - **Mecanismo sin polling:** escuchar notificaciones de cambio del portapapeles del sistema operativo en el
+    proceso del plugin, sin timers periódicos ni costo en el Core cuando el plugin no está activo.
+- **Dependencias:** ítem 15 (host de plugins) y definición explícita de la política de privacidad.
+- **Próximo paso:** ninguno hasta cerrar por escrito las decisiones de privacidad (qué se guarda, retención y
+  exclusiones).

@@ -246,6 +246,8 @@ Detalle en `CHANGELOG.md`.
 ### Más adelante o fuera del proyecto
 
 - Conexión desde el celular (después de v1.0).
+- Historial del portapapeles (requiere decisiones de privacidad antes de implementar: qué se guarda, durante
+  cuánto tiempo y qué aplicaciones se excluyen; los portapapeles suelen contener contraseñas).
 - Ocultarse hasta el borde (el ex 12b, autoocultar): mostrar la isla al acercar el puntero al borde superior.
 - Protección OLED por desplazamiento de píxeles (ver "Deuda y seguimiento" (f)).
 - **v2.0:** **19. Backend de Linux** (Wayland primero; X11 queda fuera; ADR de la dependencia antes de código) y
