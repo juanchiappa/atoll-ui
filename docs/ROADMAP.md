@@ -40,7 +40,7 @@ Referencia: Hecho / En revisión / Pendiente.
 | 11 | Archivo de configuración y temas (colores, tamaños, radio, opacidad, margen) (#11, #12) | Hecho |
 | 12a | Comportamiento configurable (`hover_delay_ms`, `animation_ms`, `style = island \| notch`) (#13) | Hecho |
 | 13 | Release v0.1: workflow de release con ejecutable de Windows y README | Hecho |
-| 12b | Ocultarse hasta el borde (ex autoocultar), ver `Comportamiento esperable` | Pendiente |
+| 12b | Ocultarse hasta el borde (ex autoocultar) | Pendiente (más adelante) |
 | 14a | `atoll-ui`: árbol de widgets, validación y motor de layout puro | Hecho |
 | 14b | `atoll-ui`: hit-testing, estado de interacción y ruteo de eventos | Hecho |
 | 14c | `atoll-ui`: pintado con `atoll-render`, íconos vectoriales y `ThemePalette` | Hecho |
@@ -48,7 +48,7 @@ Referencia: Hecho / En revisión / Pendiente.
 | 15 | Protocolo IPC y host de plugins (con árbol de widgets), v0.3 | Pendiente |
 | 16 | Idiomas es/en, v0.3 | Pendiente |
 | 17 | `atoll-settings`, menú de configuración (ejecutable aparte), v0.4 | Pendiente |
-| 18 | Plugin de música (Windows primero) | Pendiente |
+| 18 | Plugin de música (Windows primero), v0.6 | Pendiente |
 | 19 | Backend de Linux (Wayland primero), v2.0 | Pendiente |
 | 20 | Backend de macOS, v2.0 | Pendiente |
 | 21 | Dock propio (plugin, solo Windows), opcional para v1.0 | Pendiente |
@@ -175,8 +175,9 @@ Referencia: Hecho / En revisión / Pendiente.
 ## Rumbo hacia v1.0
 
 **v1.0 = versión completa para Windows; Linux y macOS son v2.0.** Los textos públicos (README, Releases,
-panel About de GitHub, redes) no prometen Linux ni macOS hasta que existan. El orden de abajo es de
-prioridad, sin fechas ni compromisos de calendario.
+panel About de GitHub, redes) no prometen Linux ni macOS hasta que existan. Las etapas están ordenadas por
+prioridad, sin fechas ni compromisos de calendario. Las ideas que todavía no son trabajo concreto viven en
+`docs/IDEAS.md`.
 
 ### Publicada: v0.2.0
 
@@ -184,77 +185,75 @@ Incluye `atoll-ui` (ítems 14a a 14d), la isla expandida con hora, fecha y boton
 la fuente ampliada, los archivos de comunidad y el endurecimiento del lanzamiento del botón Ajustes.
 Detalle en `CHANGELOG.md`.
 
-### v0.3 Cimientos
+### v0.3
 
-#### 15. Protocolo IPC y host de plugins
+1. **Spike de viabilidad de Atoll Guard** (fuera del repo). Su resultado condiciona el diseño del ítem 15,
+   por eso va primero. Qué fuente de datos usar, si se puede observar por eventos y qué cobertura real tiene
+   quedan por verificar en el spike; este documento no asume ninguna respuesta.
+2. **15. Protocolo IPC y host de plugins** (con árbol de widgets). Incluye:
+   - Tubería local restringida al mismo usuario (ver "Deuda y seguimiento" (d)).
+   - Test que falle si el formato del protocolo cambia sin subir `PROTOCOL_VERSION`, y mensaje claro cuando un
+     plugin necesita una versión más nueva (ver (c)).
+   - Soporte para plugins que escuchan eventos del sistema (sin polling).
+   - Protocolo en `atoll-ipc`, SDK en `atoll-plugin-sdk`, host en `atoll-core`. Named pipes en Windows. Los
+     plugins mandan un árbol de widgets y el Core lo dibuja.
+   - Manifiesto de plugin con el mismo formato propio de configuración (sin agregar parser de TOML).
+   - Un ADR en `docs/` fija transporte, framing, versionado y permisos antes de escribir código.
+   - Antes del primer plugin oficial hay que agregar `exclude = ["plugins"]` al `Cargo.toml` raíz y actualizar
+     el `.gitignore` (quitar `/plugins/*` y `!plugins/.gitkeep`, e ignorar `/plugins/**/target/`).
+   - **Aceptación:** un plugin de ejemplo pinta contenido en la isla; con 0 plugins la RAM no cambia.
+3. **16. Idiomas es/en.** Tablas embebidas para español e inglés, sin crates de i18n.
+4. **Plugin Atoll Guard** (indicadores de micrófono, cámara y ubicación). Se activa con una sección `[plugins]`
+   en `config.ini` hasta que exista `atoll-settings`. Ficha en `docs/IDEAS.md`.
+5. **Después de publicar la v0.3: intentar publicar en winget.** Verificar que el instalador tipo zip con
+   ejecutable portable es aceptado y si la validación rechaza binarios sin firmar. Si rechaza, registrar que
+   hay que reevaluar la firma de código.
 
-- Protocolo en `atoll-ipc`, SDK en `atoll-plugin-sdk`, host en `atoll-core`. Named pipes en Windows. Los
-  plugins mandan un árbol de widgets y el Core lo dibuja.
-- Manifiesto de plugin con el mismo formato propio de configuración (sin agregar parser de TOML).
-- Un ADR en `docs/` fija transporte, framing, versionado y permisos antes de escribir código.
-- Antes del primer plugin oficial hay que agregar `exclude = ["plugins"]` al `Cargo.toml` raíz y actualizar el
-  `.gitignore` (quitar `/plugins/*` y `!plugins/.gitkeep`, e ignorar `/plugins/**/target/`).
-- **Aceptación:** un plugin de ejemplo pinta contenido en la isla; con 0 plugins la RAM no cambia.
-- Requisitos de seguridad y versionado en "Deuda y seguimiento" (c) y (d).
+### v0.4
 
-#### 16. Idiomas es/en
+- **17. `atoll-settings`, menú de configuración.** Ejecutable separado (`core/atoll-settings`) construido con
+  `atoll-ui`. Escribe el archivo de configuración y se cierra, de modo que cuando está cerrado no consume RAM.
+- **Ícono en la bandeja del sistema:** reabrir, ajustes y salir.
+- **Iniciar con Windows:** solo si el usuario lo activa, escribiendo la clave `Run` del usuario actual (nunca
+  por defecto ni para todos los usuarios).
 
-- Tablas embebidas para español e inglés, sin crates de i18n.
+### v0.5
 
-### v0.4 Control del usuario
+- **Monitoreo de agentes de IA:** plugin alimentado por un comando local `atoll-notify`, sin claves ni nube.
+- **Elegir monitor:** en cuál vive la isla (hoy solo el principal).
+- **Ocultarse con aplicaciones en pantalla completa.**
 
-#### 17. `atoll-settings`, menú de configuración
+### v0.6
 
-- Ejecutable separado (`core/atoll-settings`) construido con `atoll-ui`. Escribe el archivo de configuración y se
-  cierra, de modo que cuando está cerrado no consume RAM.
+- **18. Música (Windows primero):** primer plugin de media. Usa las APIs de medios de Windows fuera del Core
+  para no ensuciar su binario ni su consumo base.
+- **Temporizador de foco.**
 
-#### Ícono en la bandeja del sistema
+### v0.7
 
-- Menú con reabrir, ajustes y salir.
+- **Integración con grandMA2 y grandMA3** (nicho). Verificar el protocolo con la documentación de MA
+  Lighting antes de diseñar.
+- **Bandeja de archivos.**
 
-#### Iniciar con Windows
+### v1.0
 
-- Solo si el usuario lo activa, escribiendo la clave `Run` del usuario actual (nunca por defecto ni para todos
-  los usuarios).
-
-### Comportamiento esperable
-
-- Elegir en qué monitor vive la isla (hoy solo el principal).
-- Ocultarse cuando hay juegos o aplicaciones en pantalla completa.
-- Ocultarse hasta el borde: mostrar la isla al acercar el puntero al borde superior (el ex 12b, autoocultar).
-
-### Plugins
-
-- **18. Plugin de música (Windows primero):** primer plugin oficial en `plugins/` (proyecto Cargo independiente).
-  Usa las APIs de medios de Windows fuera del Core para no ensuciar su binario ni su consumo base.
-- Temporizador de foco.
-- Bandeja de archivos.
-- Historial del portapapeles.
-
-### Distribución
-
-- Publicación en winget.
 - Firma de código, si se consigue.
-- MSIX y Microsoft Store, después de lo anterior (ver "Deuda y seguimiento" (e)).
+- MSIX y Microsoft Store. Antes hay que verificar que `%APPDATA%\Atoll\config.ini` sigue funcionando dentro de
+  un paquete MSIX (ver "Deuda y seguimiento" (e)).
+- Pulido y documentación.
+- **21. Dock propio** (plugin, solo Windows, sin reemplazar la bandeja del sistema): opcional.
 
-### Opcional para v1.0
+### Más adelante o fuera del proyecto
 
-#### 21. Dock propio (plugin, solo Windows)
-
-- Plugin opcional para Windows, sin reemplazar la bandeja del sistema (área de notificaciones).
-
-### v2.0
-
-#### 19. Backend de Linux (Wayland primero)
-
-- Isla con alfa por píxel en Wayland (layer-shell). ADR de la dependencia antes de código. X11 queda fuera.
-- **Aceptación:** isla visible en compositores con layer-shell (Sway, Hyprland, KDE), 0 % de CPU en reposo;
-  límites en GNOME/Mutter documentados.
-
-#### 20. Backend de macOS
-
-- Panel sin bordes, flotante, sin ícono en el Dock. Binding mínimo a AppKit.
-- **Aceptación:** isla visible sobre otras apps, 0 % de CPU en reposo.
+- Conexión desde el celular (después de v1.0).
+- Historial del portapapeles (requiere decisiones de privacidad antes de implementar: qué se guarda, durante
+  cuánto tiempo y qué aplicaciones se excluyen; los portapapeles suelen contener contraseñas).
+- Ocultarse hasta el borde (el ex 12b, autoocultar): mostrar la isla al acercar el puntero al borde superior.
+- Protección OLED por desplazamiento de píxeles (ver "Deuda y seguimiento" (f)).
+- **v2.0:** **19. Backend de Linux** (Wayland primero; X11 queda fuera; ADR de la dependencia antes de código) y
+  **20. Backend de macOS** (panel sin bordes, flotante, sin ícono en el Dock). Criterio de aceptación de ambos:
+  isla visible y 0 % de CPU en reposo medido.
+- Navegador propio: descartado de Atoll (proyecto aparte).
 
 ## Deuda y seguimiento
 
@@ -268,7 +267,7 @@ Pendientes registrados, sin prioridad ni fecha asignada salvo donde se indica el
   `PROTOCOL_VERSION`, y mensaje claro cuando un plugin necesita una versión más nueva del protocolo.
 - **(d) Seguridad de la tubería local del IPC (ítem 15):** debe restringir quién puede conectarse (solo el mismo
   usuario).
-- **(e) Microsoft Store:** antes de publicar, verificar que `%APPDATA%\Atoll\config.ini` sigue funcionando, porque
-  los paquetes MSIX redirigen las escrituras de AppData.
+- **(e) Microsoft Store (v1.0):** antes de publicar, verificar que `%APPDATA%\Atoll\config.ini` sigue
+  funcionando, porque los paquetes MSIX redirigen las escrituras de AppData.
 - **(f) Idea de baja prioridad, pantallas OLED:** desplazar la isla 1 o 2 píxeles en cada redibujado por minuto
   para proteger pantallas OLED, sin agregar timers.

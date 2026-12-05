@@ -69,7 +69,7 @@
 
 ## Fases
 1. Publicadas: v0.1.0 (isla, reloj, DPI, configuración/temas y comportamiento 12a) y v0.2.0 (toolkit `atoll-ui` e isla expandida con botones), midiendo RAM y CPU desde el primer commit.
-2. Hacia v1.0 (versión completa para Windows): sistema de plugins por IPC e idiomas (v0.3), `atoll-settings`, bandeja del sistema e inicio con Windows (v0.4), comportamiento esperable (monitor, pantalla completa, ocultarse hasta el borde), plugins oficiales (música, temporizador de foco, bandeja de archivos, portapapeles) y distribución (winget, firma de código, MSIX/Store). Detalle y orden en `docs/ROADMAP.md`.
+2. Hacia v1.0 (versión completa para Windows), por etapas: v0.3 (host de plugins por IPC, idiomas y plugin Atoll Guard), v0.4 (`atoll-settings`, bandeja del sistema e inicio con Windows), v0.5 (monitoreo de agentes de IA, elegir monitor, pantalla completa), v0.6 (música y temporizador de foco), v0.7 (grandMA y bandeja de archivos) y v1.0 (firma de código si se consigue, MSIX/Store, pulido). Detalle y orden en `docs/ROADMAP.md`.
 3. v2.0: mismo Core en Linux (Wayland primero) y macOS. No se promete hasta que existan.
 
 ## Calidad
